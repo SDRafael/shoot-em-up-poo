@@ -1,20 +1,33 @@
 class Controles {
-  constructor() {}
+  
+  static config = null;
+  
+  constructor() {
 
-  static lerJogador1() {
-    if (key === 'a') return 'e'; // A
-    if (key === 'd') return 'd'; // D
-    if (key === 'w') return 'c'; // W
-    if (key === 's') return 'b'; // S
-    //return null;
   }
 
-  // Jogador 2 (Setas)
-  static lerJogador2() {
-    if (keyIsDown(LEFT_ARROW)) return 'e';
-    if (keyIsDown(RIGHT_ARROW)) return 'd';
-    if (keyIsDown(UP_ARROW)) return 'c';
-    if (keyIsDown(DOWN_ARROW)) return 'b';
-    //return null;
+  static carregar(dadosJson) {
+    this.config = dadosJson;
   }
+
+  static lerJogador(nomeJogador) {
+    if (!this.config || !this.config[nomeJogador]) {
+      return { dx: 0, dy: 0, tiro: false };
+    }
+
+    const teclas = this.config[nomeJogador];
+    let dx = 0;
+    let dy = 0;
+
+    if (keyIsDown(teclas.esquerda)) dx -= 1;
+    if (keyIsDown(teclas.direita)) dx += 1;
+    if (keyIsDown(teclas.cima)) dy -= 1;
+    if (keyIsDown(teclas.baixo)) dy += 1;
+
+    const tiro = keyIsDown(teclas.tiro);
+
+    return { dx, dy, tiro };
+  }
+
+  
 }

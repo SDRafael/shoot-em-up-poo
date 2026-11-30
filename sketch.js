@@ -1,28 +1,36 @@
-let n1;
-function setup() {
+let n1,n2, b, tiro, municao = [];
+async function setup() {
   createCanvas(400, 400);
-  // Help blind or low-vision users understand your sketch
-  describe('A 400 by 400 pixel gray canvas.');
+
+  const dadosControles = await loadJSON('controles.json');
+  Controles.carregar(dadosControles);
+  
   n1 = new Nave(200, 200, 50, 50, 3);
+  n2 = new Nave(200, 100, 50, 50, 3);
+  b = new Bala(n1.getPosX(), n1.getPosY());
+  tiro = false;
 }
 
 function draw() {
   background(220);
+  if (!n1 || !n2) return;
+  const cmd1 = Controles.lerJogador('jogador1')
   n1.show();
-  let sentido;
-  /*if (key === 'a') {
-    //tecla A
-    sentido = 'e';
+  n1.mover(cmd1);
+  n2.show();
+  n2.mover(Controles.lerJogador('jogador2'));
+
+  if (cmd1.tiro) {
+    const novaBala = n1.atirar();
+    if (novaBala) municao.push(novaBala);
   }
-  if (key === 'd') {
-    //tecla D
-    sentido = 'd';
+
+  for (let i = municao.length - 1; i >= 0; i--) {
+    municao[i].automover(1,"x");
+    municao[i].show();
+
+    if (municao[i].foraDaTela()) {
+      municao.splice(i, 1);
+    }
   }
-  /*if(key ==='ArrowLeft'){//tecla esqueda
-    sentido2 = "e";
-  }
-  if(key ==='ArrowRight'){//tecla direita
-    sentido2 = "d";
-  }*/
-  n1.mover(Controles.lerJogador1());
 }
