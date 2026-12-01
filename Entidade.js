@@ -38,4 +38,8 @@ class Entidade {
   setAltura(a) {
     this.#altura = a;
   }
+
+  getTipo() {
+    return this.constructor.name; // Retorna "Nave", "Bala" ou "Entidade"
+  }
 }

@@ -1,4 +1,4 @@
-let n1,n2, b, tiro, municao = [];
+let n1,n2, municao = [];
 async function setup() {
   createCanvas(400, 400);
 
@@ -7,8 +7,6 @@ async function setup() {
   
   n1 = new Nave(200, 200, 50, 50, 3);
   n2 = new Nave(200, 100, 50, 50, 3);
-  b = new Bala(n1.getPosX(), n1.getPosY());
-  tiro = false;
 }
 
 function draw() {
@@ -26,18 +24,29 @@ function draw() {
     if (novaBala) municao.push(novaBala);
   }
 
-  if (cmd1.tiro) {
-    const novaBala = n1.atirar();
+  if (cmd2.tiro) {
+    const novaBala = n2.atirar();
     if (novaBala) municao.push(novaBala);
   }
 
 
   for (let i = municao.length - 1; i >= 0; i--) {
-    municao[i].automover(1,"x");
+    municao[i].automover(-1,"y");
     municao[i].show();
 
     if (municao[i].foraDaTela()) {
       municao.splice(i, 1);
     }
+    
   }
+
+  for(let i=0;i<municao.length;i++){
+    if (Colisor.verificar(municao[i], n2)) {
+      if (municao[i].getTipo() === "Bala" && n2.getTipo() === "Nave") {
+        console.log("Uma bala atingiu uma nave!");
+      }
+    }
+  }
+
+  
 }

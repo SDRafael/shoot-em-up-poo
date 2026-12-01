@@ -1,11 +1,13 @@
 class Nave extends Entidade {
   #velocidade;
   #mira;
+  #energia;
 
-  constructor(x, y, l, a, vel,mira) {
+  constructor(x, y, l, a, vel,mira,energia) {
     super(x, y, l, a);
     this.#velocidade = vel;
     this.#mira = mira;
+    this.#energia = energia;
   }
 
   mover(sentido) {

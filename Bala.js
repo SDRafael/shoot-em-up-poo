@@ -10,6 +10,7 @@ class Bala extends Entidade{
      * @private
      */
     #velocidade;
+    #dano;
 
     /**
      * Cria uma nova instância de Bala.
@@ -20,9 +21,10 @@ class Bala extends Entidade{
      * @param {number} a - a altura da bala no plano 2D em pixel.
      * @param {number} velocidade - a velocidade de deslocamento em pixel da bala.
     */
-    constructor(x, y, l, a,velocidade){
+    constructor(x, y, l, a,velocidade, dano){
         super(x, y, l, a);
         this.#velocidade = velocidade;
+        this.#dano = dano;
     }
 
     /**
@@ -46,5 +48,13 @@ class Bala extends Entidade{
      */
     foraDaTela() {
         return this.getPosY() < -this.getAltura() || this.getPosY() > height;
+      }
+
+      setDano(d){
+        this.#dano = d;
+      }
+
+      getDano(){
+        return this.#dano;
       }
 }
