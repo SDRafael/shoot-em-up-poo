@@ -15,15 +15,22 @@ function draw() {
   background(220);
   if (!n1 || !n2) return;
   const cmd1 = Controles.lerJogador('jogador1')
+  const cmd2 = Controles.lerJogador('jogador2')
   n1.show();
   n1.mover(cmd1);
   n2.show();
-  n2.mover(Controles.lerJogador('jogador2'));
+  n2.mover(cmd2);
 
   if (cmd1.tiro) {
     const novaBala = n1.atirar();
     if (novaBala) municao.push(novaBala);
   }
+
+  if (cmd1.tiro) {
+    const novaBala = n1.atirar();
+    if (novaBala) municao.push(novaBala);
+  }
+
 
   for (let i = municao.length - 1; i >= 0; i--) {
     municao[i].automover(1,"x");

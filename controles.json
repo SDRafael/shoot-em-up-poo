@@ -11,6 +11,6 @@
       "direita": "ArrowRight",
       "cima": "ArrowUp",
       "baixo": "ArrowDown",
-      "tiro": 13
+      "tiro": "+"
     }
   }

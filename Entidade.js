@@ -11,7 +11,7 @@ class Entidade {
     this.#altura = a;
   }
   show() {
-    rect(this.#posX, this.#posY, 50, 50);
+    rect(this.#posX, this.#posY, this.#largura, this.#altura);
   }
 
   getPosX() {
