@@ -22,8 +22,8 @@ Na pausa também é possível escolher as opções clicando nos botões. O arqui
 
 - **Nave do jogador (azul):** começa com 100 pontos de vida. Colisões com inimigos causam 20 de dano; projéteis comuns causam 10 e os do chefe causam 12. Há um intervalo de invulnerabilidade após cada dano recebido.
 - **Inimigo comum (vermelho):** desce pela tela, dispara projéteis e é destruído com um acerto.
-- **Inimigo especial (estrela roxa invertida):** tem 4 pontos de vida e dispara três projéteis em direções diferentes.
-- **Chefe (grande, rosa/roxo):** tem 36 pontos de vida, movimenta-se horizontalmente e dispara uma salva de cinco projéteis em leque.
+- **Inimigo especial (estrela roxa):** tem 4 pontos de vida e dispara três projéteis em direções diferentes.
+- **Chefe (grande, rosa/roxo):** tem 36 pontos de vida, movimenta-se horizontalmente e dispara uma salva de cinco projéteis em varias direções.
 - **Projéteis do jogador (amarelos):** atingem inimigos e aumentam a pontuação quando os destroem.
 - **Projéteis inimigos (vermelhos):** atingem a nave do jogador.
 - **Power-ups:** os círculos mostram o efeito pelo símbolo e pela cor:
@@ -54,7 +54,7 @@ A partida termina quando a vida do jogador chega a zero. O menu de pausa permite
 | `Nave` | `Nave.js` | Representa a nave do jogador: movimentação, limites da tela, disparo, vida, dano e recuperação. |
 | `Bala` | `Bala.js` | Representa projéteis do jogador ou dos inimigos; controla movimento vertical/diagonal, equipe e dano. |
 | `Inimigo` | `Inimigo.js` | Define o inimigo comum, sua movimentação, vida e disparo. |
-| `InimigoEspecial` | `Inimigo.js` | Especializa `Inimigo` com a estrela invertida, mais vida e disparo triplo diagonal. |
+| `InimigoEspecial` | `InimigoEspecial.js` | Especializa `Inimigo` com a estrela invertida, mais vida e disparo triplo diagonal. |
 | `Chefe` | `Chefe.js` | Especializa `Inimigo` com mais vida, movimento horizontal, barra de vida e disparo em leque. |
 | `PowerUp` | `PowerUp.js` | Representa e desenha melhorias coletáveis de vida, tiro duplo ou escudo. |
 | `Colisor` | `Colisor.js` | Verifica a sobreposição retangular entre duas entidades. |
