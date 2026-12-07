@@ -73,3 +73,5 @@ A partida termina quando a vida do jogador chega a zero. O menu de pausa permite
 6. `keyPressed()` e `mousePressed()` tratam os comandos e botões dos menus.
 
 O contador `tempoJogo` só avança enquanto a partida está ativa, então os efeitos temporários e os intervalos de surgimento também pausam junto com o jogo.
+
+Disponível em: https://sdrafael.github.io/shoot-em-up-poo/
