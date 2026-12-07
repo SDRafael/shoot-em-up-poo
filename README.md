@@ -2,16 +2,7 @@
 
 **Guardiões do Espaço** é um jogo arcade de tiro em nave, feito em JavaScript com programação orientada a objetos e p5.js. Controle a nave, sobreviva às ondas inimigas, colete melhorias e enfrente chefes que ficam mais frequentes conforme a pontuação avança.
 
-## Como executar
 
-É necessário ter Node.js instalado. Na pasta do projeto, instale as dependências e inicie o servidor local:
-
-```sh
-npm install
-npm start
-```
-
-Abra no navegador o endereço informado pelo servidor. O jogo carrega p5.js por CDN e os controles de `controles.json` localmente.
 
 ## Controles
 
