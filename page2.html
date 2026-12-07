@@ -1,19 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
-    <title>Other page</title>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Como jogar | Guardiões do Espaço</title>
     <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
   </head>
-  <body>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/page2.html" aria-current="page">Other page</a>
-    </nav>
-    <main>
-      <h1>My other page</h1>
+  <body class="instructions-page">
+    <header class="site-header">
+      <a class="brand" href="index.html">Guardiões do Espaço</a>
+      <nav aria-label="Navegação principal">
+        <a href="index.html">Jogo</a>
+        <a href="page2.html" aria-current="page">Como jogar</a>
+      </nav>
+    </header>
+    <main class="instructions">
+      <h1>Como jogar</h1>
+      <p>Sobreviva às ondas de naves inimigas e faça a maior pontuação.</p>
+      <section>
+        <h2>Controles</h2>
+        <ul>
+          <li>Use as setas do teclado para mover sua nave.</li>
+          <li>Pressione Z para disparar.</li>
+          <li>Pressione Enter na tela inicial para começar e após o fim para tentar novamente.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Inimigos e melhorias</h2>
+        <ul>
+          <li>As balas inimigas e colisões com naves reduzem sua barra de vida.</li>
+          <li>Inimigos especiais roxos precisam de vários acertos para serem destruídos.</li>
+          <li>O primeiro chefe aparece aos 600 pontos; o próximo surge após marcar mais 600 pontos depois de derrotá-lo.</li>
+          <li>Durante a luta contra o chefe, inimigos comuns deixam de aparecer; só podem surgir os especiais.</li>
+          <li>O power-up verde recupera vida; o amarelo ativa o tiro duplo temporariamente.</li>
+          <li>Acima de 500 pontos, também pode surgir um escudo azul temporário.</li>
+          <li>Durante a luta contra o chefe, escudos extras aparecem a cada 240 frames.</li>
+        </ul>
+      </section>
+      <a class="play-link" href="index.html">Voltar ao jogo</a>
     </main>
   </body>
 </html>

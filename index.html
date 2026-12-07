@@ -1,20 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
-    <script src="https://cdn.jsdelivr.net/npm/p5@2.4.0/lib/p5.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/p5.sound@0.4.2/dist/p5.sound.min.js"></script>
-    <!-- Includes the p5.collide2D addon library -->
-    <script defer src="https://unpkg.com/p5.collide2d"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080d1e" />
+    <title>Guardiões do Espaço</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
     <script src="Entidade.js"></script>
     <script src="Bala.js"></script>
     <script src="Nave.js"></script>
+    <script src="Inimigo.js"></script>
+    <script src="Chefe.js"></script>
+    <script src="PowerUp.js"></script>
     <script src="Controles.js"></script>
     <script src="Colisor.js"></script>
-    <link rel="stylesheet" type="text/css" href="style.css" />
-    <meta charset="utf-8" />
   </head>
-  <body>
-    <main></main>
+  <body class="game-page">
+    <main id="game" aria-label="Guardiões do Espaço. Pressione Enter para começar e Escape para pausar."></main>
     <script src="sketch.js"></script>
   </body>
 </html>

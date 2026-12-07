@@ -19,15 +19,27 @@ class Controles {
     let dx = 0;
     let dy = 0;
 
-    if (keyIsDown(teclas.esquerda)) dx -= 1;
-    if (keyIsDown(teclas.direita)) dx += 1;
-    if (keyIsDown(teclas.cima)) dy -= 1;
-    if (keyIsDown(teclas.baixo)) dy += 1;
+    if (this.estaPressionada(teclas.esquerda)) dx -= 1;
+    if (this.estaPressionada(teclas.direita)) dx += 1;
+    if (this.estaPressionada(teclas.cima)) dy -= 1;
+    if (this.estaPressionada(teclas.baixo)) dy += 1;
 
-    const tiro = keyIsDown(teclas.tiro);
+    const tiro = this.estaPressionada(teclas.tiro);
 
     return { dx, dy, tiro };
   }
 
-  
+  static estaPressionada(tecla) {
+    if (typeof tecla !== 'string' || tecla.length === 0) return false;
+
+    const teclasDeNavegacao = {
+      ArrowLeft: LEFT_ARROW,
+      ArrowUp: UP_ARROW,
+      ArrowRight: RIGHT_ARROW,
+      ArrowDown: DOWN_ARROW
+    };
+    const codigo = teclasDeNavegacao[tecla]
+      || (tecla.length === 1 ? tecla.toUpperCase().charCodeAt(0) : null);
+    return codigo !== null && keyIsDown(codigo);
+  }
 }
